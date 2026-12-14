@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ورود مدیریت | سوزوکی پارت</title>
+
+    <link
+        rel="stylesheet"
+        href="admin.css"
+    >
+</head>
+
+<body class="admin-login-page">
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <div class="login-logo">
+                🚗
+            </div>
+
+            <h1>
+                سوزوکی پارت
+            </h1>
+
+            <p class="login-subtitle">
+                ورود به پنل مدیریت
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="username">
+                        نام کاربری
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="نام کاربری را وارد کنید"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        رمز عبور
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="رمز عبور را وارد کنید"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <div
+                    id="loginMessage"
+                    class="login-message"
+                ></div>
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                    id="loginButton"
+                >
+                    ورود به پنل مدیریت
+                </button>
+
+            </form>
+
+            <a
+                href="/"
+                class="back-to-store"
+            >
+                ← بازگشت به فروشگاه
+            </a>
+
+        </div>
+
+    </main>
+
+    <script>
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+        const loginMessage =
+            document.getElementById("loginMessage");
+
+
+        loginForm.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const username =
+                document.getElementById("username").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            if (!username || !password) {
+                showMessage(
+                    "نام کاربری و رمز عبور را وارد کنید.",
+                    "error"
+                );
+
+                return;
+            }
+
+            loginButton.disabled = true;
+            loginButton.textContent =
+                "در حال ورود...";
+
+            loginMessage.textContent = "";
+            loginMessage.className =
+                "login-message";
+
+
+            try {
+
+                const response = await fetch(
+                    "/api/admin/login",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        credentials: "include",
+
+                        body: JSON.stringify({
+                            username,
+                            password
+                        })
+                    }
+                );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        data.error ||
+                        "نام کاربری یا رمز عبور اشتباه است."
+                    );
+                }
+
+
+                showMessage(
+                    "ورود با موفقیت انجام شد.",
+                    "success"
+                );
+
+
+                setTimeout(() => {
+
+                    window.location.href =
+                        "/admin.html";
+
+                }, 500);
+
+
+            } catch (error) {
+
+                console.error(
+                    "Login error:",
+                    error
+                );
+
+                showMessage(
+                    error.message ||
+                    "خطا در ورود به پنل مدیریت.",
+                    "error"
+                );
+
+            } finally {
+
+                loginButton.disabled = false;
+
+                loginButton.textContent =
+                    "ورود به پنل مدیریت";
+            }
+        });
+
+
+        function showMessage(message, type) {
+
+            loginMessage.textContent = message;
+
+            loginMessage.className =
+                `login-message ${type}`;
+        }
+    </script>
+
+</body>
+</html>
