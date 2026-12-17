@@ -698,6 +698,21 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.56 3.57.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.19 2.45.56 3.57a1 1 0 0 1-.25 1.02l-2.19 2.2Z"/></svg>
   </a>
 </div>
+<script>
+(function () {
+  function initSmartHeader() {
+    const nav=document.querySelector('.site-main-nav'), header=document.querySelector('.header'), topbar=document.querySelector('.top-bar');
+    if(!nav||!header)return;
+    let stack=document.querySelector('.site-top-stack');
+    if(!stack){stack=document.createElement('div');stack.className='site-top-stack';const first=topbar||header;first.parentNode.insertBefore(stack,first);if(topbar)stack.appendChild(topbar);stack.appendChild(header);stack.appendChild(nav);}
+    let lastY=window.scrollY||0,ticking=false;
+    const update=()=>{const y=window.scrollY||0,delta=y-lastY;if(y<35||delta< -7)stack.classList.remove('header-hidden-on-scroll');else if(delta>7)stack.classList.add('header-hidden-on-scroll');lastY=y;ticking=false;};
+    window.addEventListener('scroll',()=>{if(!ticking){ticking=true;window.requestAnimationFrame(update);}},{passive:true});
+    document.addEventListener('click',event=>{if(!event.target.closest('.mobile-nav-menu'))document.querySelectorAll('.mobile-nav-menu[open]').forEach(menu=>menu.open=false);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSmartHeader);else initSmartHeader();
+})();
+</script>
 </body>
 
 </html>

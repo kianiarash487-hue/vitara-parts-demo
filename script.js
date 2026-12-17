@@ -1749,6 +1749,47 @@ if (heroTrackingButton) {
             let average = 0;
             reviews.forEach(item => average += item.rating);
             average = (average / reviews.length).toFixed(1);
+            // پیدا کردن محصولات مرتبط
+            const normalizeText = value => String(value || "")
+                .toLowerCase()
+                .replace(/[ي]/g, "ی")
+                .replace(/[ك]/g, "ک")
+                .replace(/[\u200c]/g, " ")
+                .trim();
+
+            const ignoredWords = [
+                "برای", "اصلی", "خودرو", "سوزوکی",
+                "ویتارا", "قطعه", "یدکی", "مدل"
+            ];
+
+            const getWords = name => normalizeText(name)
+                .split(/[\s،,؛;()\-]+/)
+                .filter(word => word.length > 2 && !ignoredWords.includes(word));
+
+            const currentWords = getWords(product.name);
+            const currentCategory = normalizeText(product.category);
+
+            const relatedProducts = data
+                .filter(item => Number(item.id) !== Number(product.id))
+                .map(item => {
+                    const itemWords = getWords(item.name);
+                    const sameCategory =
+                        currentCategory &&
+                        normalizeText(item.category) === currentCategory;
+
+                    const similarWords = currentWords.filter(
+                        word => itemWords.includes(word)
+                    ).length;
+
+                    return {
+                        item,
+                        score: (sameCategory ? 5 : 0) + similarWords * 2
+                    };
+                })
+                .filter(item => item.score >= 2)
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 4)
+                .map(item => item.item);
 
             const productGallery = Array.isArray(product.images) && product.images.length
                 ? [...new Set(product.images.filter(Boolean))]
@@ -1759,9 +1800,33 @@ if (heroTrackingButton) {
                 <div class="product-detail-card">
                     <div class="product-detail-gallery">
                         <div class="product-detail-image-box">
-                            <img id="productMainGalleryImage" src="${escapeHTML(safeGallery[0])}" alt="${escapeHTML(product.name)}" onerror="this.onerror=null;this.src='images/part.svg';">
+                            <img
+                                id="productMainGalleryImage"
+                                src="${escapeHTML(safeGallery[0])}"
+                                alt="${escapeHTML(product.name)}"
+                                onerror="this.onerror=null;this.src='images/part.svg';"
+                            >
+
+                            ${safeGallery.length > 1 ? `
+                                <button type="button"
+                                    class="product-gallery-arrow product-gallery-prev"
+                                    data-gallery-prev
+                                    aria-label="تصویر قبلی">
+                                    &#10094;
+                                </button>
+
+                                <button type="button"
+                                    class="product-gallery-arrow product-gallery-next"
+                                    data-gallery-next
+                                    aria-label="تصویر بعدی">
+                                    &#10095;
+                                </button>
+
+                                <span class="product-gallery-counter" id="productGalleryCounter">
+                                    1 / ${safeGallery.length}
+                                </span>
+                            ` : ""}
                         </div>
-                        ${safeGallery.length > 1 ? `<div class="product-detail-thumbnails">${safeGallery.map((src, index) => `<button type="button" class="product-gallery-thumb ${index === 0 ? "active" : ""}" data-gallery-src="${escapeHTML(src)}" aria-label="نمایش تصویر ${index + 1}"><img src="${escapeHTML(src)}" alt="${escapeHTML(product.name)} - تصویر ${index + 1}"></button>`).join("")}</div>` : ""}
                     </div>
 
                     <div class="product-detail-info">
@@ -1807,6 +1872,46 @@ if (heroTrackingButton) {
                     </ul>
                 </div>
 
+                ${relatedProducts.length ? `
+                    <div class="related-products-section">
+                        <div class="related-products-heading">
+                            <div>
+                                <span class="related-eyebrow">SUGGESTED FOR YOU</span>
+                                <h3>محصولات مرتبط</h3>
+                                <p>قطعاتی که شاید برای خودروی شما نیاز باشند</p>
+                            </div>
+                            <span class="related-heading-icon">✦</span>
+                        </div>
+
+                        <div class="related-products-grid">
+                            ${relatedProducts.map(item => `
+                                <a href="product.html?id=${item.id}"
+                                class="related-product-card">
+
+                                    <div class="related-product-image">
+                                        <span class="related-image-label">پیشنهاد ویژه</span>
+
+                                        <img
+                                            src="${escapeHTML(item.image || (Array.isArray(item.images) ? item.images[0] : '') || 'images/part.svg')}"
+                                            alt="${escapeHTML(item.name)}"
+                                            onerror="this.onerror=null;this.src='images/part.svg';"
+                                        >
+                                    </div>
+
+                                    <div class="related-product-info">
+                                        <h4>${escapeHTML(item.name)}</h4>
+
+                                        <div class="related-product-bottom">
+                                            <strong>${formatPrice(item.price)}</strong>
+                                            <span class="related-product-arrow">←</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            `).join("")}
+                        </div>
+                    </div>
+                ` : ""}
+
                 <div class="product-detail-section">
                     <h3>نظرات مشتریان</h3>
                     <div class="rating-summary">
@@ -1827,13 +1932,42 @@ if (heroTrackingButton) {
                 </div>
             `;
 
-            detailRoot.querySelectorAll("[data-gallery-src]").forEach(button => {
-                button.addEventListener("click", () => {
-                    const mainImage = document.getElementById("productMainGalleryImage");
-                    if (mainImage) mainImage.src = button.dataset.gallerySrc;
-                    detailRoot.querySelectorAll(".product-gallery-thumb").forEach(item => item.classList.toggle("active", item === button));
+            let currentGalleryIndex = 0;
+
+            const mainGalleryImage = document.getElementById("productMainGalleryImage");
+            const galleryCounter = document.getElementById("productGalleryCounter");
+
+            function showGalleryImage(index) {
+                if (!mainGalleryImage || safeGallery.length === 0) return;
+
+                currentGalleryIndex =
+                    (index + safeGallery.length) % safeGallery.length;
+
+                mainGalleryImage.src = safeGallery[currentGalleryIndex];
+
+                if (galleryCounter) {
+                    galleryCounter.textContent =
+                        `${currentGalleryIndex + 1} / ${safeGallery.length}`;
+                }
+            }
+
+            const previousGalleryButton =
+                detailRoot.querySelector("[data-gallery-prev]");
+
+            const nextGalleryButton =
+                detailRoot.querySelector("[data-gallery-next]");
+
+            if (previousGalleryButton) {
+                previousGalleryButton.addEventListener("click", () => {
+                    showGalleryImage(currentGalleryIndex - 1);
                 });
-            });
+            }
+
+            if (nextGalleryButton) {
+                nextGalleryButton.addEventListener("click", () => {
+                    showGalleryImage(currentGalleryIndex + 1);
+                });
+            }
 
         } catch (error) {
             console.error("Product detail error:", error);

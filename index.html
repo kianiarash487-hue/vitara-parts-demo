@@ -3,15 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="سوزوکی پارت؛ فروش لوازم یدکی سوزوکی">
-
-    <title>
-        سوزوکی پارت | فروش لوازم یدکی سوزوکی
-    </title>
-
+    <title>سوزوکی پارت | فروش لوازم یدکی سوزوکی</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -20,115 +14,71 @@
     <!-- =========================
          TOP BAR
     ========================== -->
-
+    <div class="site-top-stack">
     <div class="top-bar">
-
         <div class="container top-bar-inner">
-
-            <div>
-                🚚 ارسال به سراسر کشور
-            </div>
-
+            <div>🚚 ارسال به سراسر کشور</div>
             <div class="top-bar-phones">
-                <a href="tel:+989128937861" class="top-bar-phone">
-                    📞 09128937861
-                </a>
+                <a href="tel:+989128937861" class="top-bar-phone">📞 09128937861</a>
                 <span class="top-bar-divider" aria-hidden="true"></span>
-                <a href="tel:02122831121" class="top-bar-phone">
-                    📞 02122831121
-                </a>
+                <a href="tel:02122831121" class="top-bar-phone">📞 02122831121</a>
             </div>
-
         </div>
-
     </div>
-
 
     <!-- =========================
          HEADER
     ========================== -->
-
     <header class="header">
-
         <div class="container header-inner">
-
             <a href="#" class="logo" id="homeLogo">
-
-                <span class="logo-icon">
-                    S
-                </span>
-
+                <span class="logo-icon">S</span>
                 <span>
-                    <strong>
-                        سوزوکی پارت
-                    </strong>
-
-                    <small>
-                        قطعات یدکی سوزوکی
-                    </small>
+                    <strong>سوزوکی پارت</strong>
+                    <small>قطعات یدکی سوزوکی</small>
                 </span>
-
             </a>
 
-
             <!-- SEARCH -->
-
             <div class="header-search">
-
-                <input type="text" id="searchInput" placeholder="نام قطعه یا کد فنی را جستجو کنید..."
-                    autocomplete="off">
-
-                <button type="button" id="searchButton">
-                    🔍
-                </button>
-
+                <input type="text" id="searchInput" placeholder="نام قطعه یا کد فنی را جستجو کنید..." autocomplete="off">
+                <button type="button" id="searchButton">🔍</button>
             </div>
 
-
             <!-- HEADER ACTIONS -->
-
             <div class="header-actions">
-
                 <a href="customer-auth.html" class="header-action auth-action">
                     <span class="action-icon" aria-hidden="true">👤</span>
                     <span class="action-label">ورود / ثبت‌نام</span>
                 </a>
-
                 <button type="button" class="header-action" id="trackingButton">
                     <span class="action-icon" aria-hidden="true">📦</span>
                     <span class="action-label">پیگیری سفارش</span>
                 </button>
-
                 <button type="button" class="cart-button" id="cartButton">
                     <span class="action-icon" aria-hidden="true">🛒</span>
                     <span class="action-label">سبد خرید</span>
                     <b id="cartCount">0</b>
                 </button>
-
             </div>
-
         </div>
-
     </header>
-
 
     <!-- =========================
          MAIN NAV
     ========================== -->
-
     <nav class="main-nav site-main-nav" aria-label="ناوبری اصلی">
         <div class="container nav-inner">
             <div class="site-nav-links">
                 <a href="index.html" class="site-nav-link active" aria-current="page">فروشگاه</a>
                 <a href="Products.html" class="site-nav-link">محصولات</a>
-                
                 <a href="About.html" class="site-nav-link">درباره ما</a>
                 <a href="warranty.html" class="site-nav-link">ضمانت و مرجوعی</a>
                 <a href="terms.html" class="site-nav-link">قوانین و مقررات</a>
-                
                 <a href="Tracking.html" class="site-nav-link">پیگیری سفارش</a>
             </div>
 
+            <!-- منوی موبایل - لینک‌های اصلی سایت -->
             <details class="mobile-nav-menu">
                 <summary class="mobile-nav-toggle" aria-label="باز کردن منو">
                     <span class="mobile-nav-label">منو</span>
@@ -137,24 +87,21 @@
                 <div class="mobile-nav-dropdown">
                     <a href="index.html" class="site-nav-link active" aria-current="page">فروشگاه</a>
                     <a href="Products.html" class="site-nav-link">محصولات</a>
-                    
                     <a href="About.html" class="site-nav-link">درباره ما</a>
                     <a href="warranty.html" class="site-nav-link">ضمانت و مرجوعی</a>
                     <a href="terms.html" class="site-nav-link">قوانین و مقررات</a>
-                    
                     <a href="Tracking.html" class="site-nav-link">پیگیری سفارش</a>
                 </div>
             </details>
         </div>
     </nav>
+    </div><!-- /.site-top-stack -->
 
 
     <!-- =========================
          HERO
     ========================== -->
-
     <main>
-
         <section class="home-slider" aria-label="معرفی فروشگاه و خدمات">
             <div class="home-slides">
                 <article class="home-slide intro-slide is-active" aria-hidden="false">
@@ -255,7 +202,6 @@
         <!-- =========================
              SUZUKI PARTS GUIDE
         ========================== -->
-
         <section class="suzuki-guide" id="suzukiGuide">
             <div class="container">
                 <div class="section-heading centered suzuki-guide-heading">
@@ -342,9 +288,7 @@
         </section>
 
 
-
-
-        <!-- دسته‌بندی قطعات؛ منتقل‌شده از صفحه جداگانه -->
+        <!-- دسته‌بندی قطعات -->
         <section class="parts-categories-section" id="partsCategories">
           <div class="container">
             <div class="section-heading centered parts-categories-heading">
@@ -354,557 +298,321 @@
             </div>
             <div class="parts-categories-grid">
               <a class="parts-category-card" href="Products.html?category=موتور#productsSection" aria-label="مشاهده محصولات موتور">
-        <img src="images/category-engine.webp" alt="قطعات دسته موتور" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>موتور</strong><small>قطعات موتور</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-engine.webp" alt="قطعات دسته موتور" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>موتور</strong><small>قطعات موتور</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=گیربکس#productsSection" aria-label="مشاهده محصولات گیربکس">
-        <img src="images/category-gearbox.webp" alt="قطعات دسته گیربکس" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>گیربکس</strong><small>قطعات انتقال قدرت</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-gearbox.webp" alt="قطعات دسته گیربکس" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>گیربکس</strong><small>قطعات انتقال قدرت</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=ترمز#productsSection" aria-label="مشاهده محصولات ترمز">
-        <img src="images/category-brakes.webp" alt="قطعات دسته ترمز" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>ترمز</strong><small>لنت و قطعات ترمز</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-brakes.webp" alt="قطعات دسته ترمز" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>ترمز</strong><small>لنت و قطعات ترمز</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=جلوبندی%20و%20تعلیق#productsSection" aria-label="مشاهده محصولات جلوبندی و تعلیق">
-        <img src="images/category-suspension.webp" alt="قطعات دسته جلوبندی و تعلیق" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>جلوبندی و تعلیق</strong><small>قطعات سیستم تعلیق</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-suspension.webp" alt="قطعات دسته جلوبندی و تعلیق" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>جلوبندی و تعلیق</strong><small>قطعات سیستم تعلیق</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=فرمان#productsSection" aria-label="مشاهده محصولات فرمان">
-        <img src="images/category-steering.webp" alt="قطعات دسته فرمان" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>فرمان</strong><small>سیستم فرمان</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-steering.webp" alt="قطعات دسته فرمان" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>فرمان</strong><small>سیستم فرمان</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=برق%20و%20الکترونیک#productsSection" aria-label="مشاهده محصولات برق و الکترونیک">
-        <img src="images/category-electrical.webp" alt="قطعات دسته برق و الکترونیک" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>برق و الکترونیک</strong><small>قطعات برقی</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-electrical.webp" alt="قطعات دسته برق و الکترونیک" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>برق و الکترونیک</strong><small>قطعات برقی</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=بدنه#productsSection" aria-label="مشاهده محصولات بدنه">
-        <img src="images/category-mirrors.webp" alt="قطعات دسته بدنه" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>بدنه</strong><small>قطعات بدنه</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-mirrors.webp" alt="قطعات دسته بدنه" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>بدنه</strong><small>قطعات بدنه</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=چراغ%20و%20روشنایی#productsSection" aria-label="مشاهده محصولات چراغ و روشنایی">
-        <img src="images/category-lights.webp" alt="قطعات دسته چراغ و روشنایی" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>چراغ و روشنایی</strong><small>چراغ و متعلقات</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-lights.webp" alt="قطعات دسته چراغ و روشنایی" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>چراغ و روشنایی</strong><small>چراغ و متعلقات</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=فیلترها#productsSection" aria-label="مشاهده محصولات فیلترها">
-        <img src="images/category-filters.webp" alt="قطعات دسته فیلترها" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>فیلترها</strong><small>فیلتر هوا و روغن</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-filters.webp" alt="قطعات دسته فیلترها" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>فیلترها</strong><small>فیلتر هوا و روغن</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=سیستم%20خنک‌کننده#productsSection" aria-label="مشاهده محصولات سیستم خنک‌کننده">
-        <img src="images/category-cooling.webp" alt="قطعات دسته سیستم خنک‌کننده" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>سیستم خنک‌کننده</strong><small>رادیاتور و قطعات</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-cooling.webp" alt="قطعات دسته سیستم خنک‌کننده" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>سیستم خنک‌کننده</strong><small>رادیاتور و قطعات</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=سیستم%20سوخت‌رسانی#productsSection" aria-label="مشاهده محصولات سیستم سوخت‌رسانی">
-        <img src="images/category-fuel.webp" alt="قطعات دسته سیستم سوخت‌رسانی" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>سیستم سوخت‌رسانی</strong><small>پمپ و انژکتور</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-fuel.webp" alt="قطعات دسته سیستم سوخت‌رسانی" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>سیستم سوخت‌رسانی</strong><small>پمپ و انژکتور</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=کولر%20و%20تهویه#productsSection" aria-label="مشاهده محصولات کولر و تهویه">
-        <img src="images/category-ac.webp" alt="قطعات دسته کولر و تهویه" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>کولر و تهویه</strong><small>سیستم تهویه</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-ac.webp" alt="قطعات دسته کولر و تهویه" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>کولر و تهویه</strong><small>سیستم تهویه</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=قطعات%20داخلی%20کابین#productsSection" aria-label="مشاهده محصولات قطعات داخلی کابین">
-        <img src="images/category-interior.webp" alt="قطعات دسته قطعات داخلی کابین" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>قطعات داخلی کابین</strong><small>تجهیزات داخل خودرو</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-interior.webp" alt="قطعات دسته قطعات داخلی کابین" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>قطعات داخلی کابین</strong><small>تجهیزات داخل خودرو</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=لوازم%20مصرفی#productsSection" aria-label="مشاهده محصولات لوازم مصرفی">
-        <img src="images/category-consumables.webp" alt="قطعات دسته لوازم مصرفی" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>لوازم مصرفی</strong><small>قطعات مصرفی</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-consumables.webp" alt="قطعات دسته لوازم مصرفی" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>لوازم مصرفی</strong><small>قطعات مصرفی</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
               <a class="parts-category-card" href="Products.html?category=سایر%20قطعات#productsSection" aria-label="مشاهده محصولات سایر قطعات">
-        <img src="images/category-other.webp" alt="قطعات دسته سایر قطعات" loading="lazy">
-        <span class="parts-category-overlay"></span>
-        <span class="parts-category-text"><strong>سایر قطعات</strong><small>قطعات متفرقه</small><em>مشاهده محصولات <b>←</b></em></span>
-    </a>
+                <img src="images/category-other.webp" alt="قطعات دسته سایر قطعات" loading="lazy">
+                <span class="parts-category-overlay"></span>
+                <span class="parts-category-text"><strong>سایر قطعات</strong><small>قطعات متفرقه</small><em>مشاهده محصولات <b>←</b></em></span>
+              </a>
             </div>
           </div>
         </section>
 
+
         <!-- =========================
              QUICK FEATURES
         ========================== -->
-
         <section class="quick-features">
-
             <div class="container quick-grid">
-
                 <div class="quick-item">
-
-                    <div class="quick-icon">
-                        🚚
-                    </div>
-
+                    <div class="quick-icon">🚚</div>
                     <div>
-                        <strong>
-                            ارسال سریع
-                        </strong>
-
-                        <span>
-                            ارسال به سراسر کشور
-                        </span>
+                        <strong>ارسال سریع</strong>
+                        <span>ارسال به سراسر کشور</span>
                     </div>
-
                 </div>
-
-
                 <div class="quick-item">
-
-                    <div class="quick-icon">
-                        🔎
-                    </div>
-
+                    <div class="quick-icon">🔎</div>
                     <div>
-                        <strong>
-                            جستجوی تخصصی
-                        </strong>
-
-                        <span>
-                            جستجو با نام و کد فنی
-                        </span>
+                        <strong>جستجوی تخصصی</strong>
+                        <span>جستجو با نام و کد فنی</span>
                     </div>
-
                 </div>
-
-
                 <div class="quick-item">
-
-                    <div class="quick-icon">
-                        📞
-                    </div>
-
+                    <div class="quick-icon">📞</div>
                     <div>
-                        <strong>
-                            مشاوره خرید
-                        </strong>
-
-                        <span>
-                            قبل از خرید سوال بپرسید
-                        </span>
+                        <strong>مشاوره خرید</strong>
+                        <span>قبل از خرید سوال بپرسید</span>
                     </div>
-
                 </div>
-
-
                 <div class="quick-item">
-
-                    <div class="quick-icon">
-                        📦
-                    </div>
-
+                    <div class="quick-icon">📦</div>
                     <div>
-                        <strong>
-                            پیگیری سفارش
-                        </strong>
-
-                        <span>
-                            وضعیت سفارش خود را ببینید
-                        </span>
+                        <strong>پیگیری سفارش</strong>
+                        <span>وضعیت سفارش خود را ببینید</span>
                     </div>
-
                 </div>
-
             </div>
-
         </section>
 
 
         <!-- =========================
              BESTSELLERS
         ========================== -->
-
         <section class="section" id="bestsellersSection">
-
             <div class="container">
-
                 <div class="section-heading centered">
-
-                    <span class="section-label">
-                        پرفروش‌ترین‌ها
-                    </span>
-
-                    <h2>
-                        محصولات پرفروش
-                    </h2>
-
-                    <p>
-                        قطعاتی که مشتری‌های ما بیشتر از همه خریده‌اند.
-                    </p>
-
+                    <span class="section-label">پرفروش‌ترین‌ها</span>
+                    <h2>محصولات پرفروش</h2>
+                    <p>قطعاتی که مشتری‌های ما بیشتر از همه خریده‌اند.</p>
                 </div>
-
                 <div class="products-grid" id="bestsellersGrid"></div>
-
                 <div class="section-cta">
-                    <a href="Products.html" class="text-button">
-                        مشاهده همه محصولات ←
-                    </a>
+                    <a href="Products.html" class="text-button">مشاهده همه محصولات ←</a>
                 </div>
-
             </div>
-
         </section>
 
 
         <!-- =========================
              IMPORTANT ARTICLES
         ========================== -->
-
         <section class="section why-section" id="articlesSection">
-
             <div class="container">
-
                 <div class="section-heading centered">
-
                     <span class="section-label">مجله و آموزش</span>
                     <h2>همه مقالات و مطالب آموزشی</h2>
                     <p>مطالبی که مدیریت فروشگاه منتشر می‌کند، در همین صفحه برای شما قابل مشاهده است.</p>
-
                 </div>
-
                 <div class="important-articles-grid" id="importantArticlesGrid"></div>
-
             </div>
-
         </section>
-
     </main>
 
 
     <!-- =========================
          CART PANEL
     ========================== -->
-
     <div class="overlay" id="cartOverlay"></div>
-
-
     <aside class="cart-panel" id="cartPanel" aria-hidden="true">
-
         <div class="cart-header">
-
             <div>
-
-                <span>
-                    🛒
-                </span>
-
-                <h2>
-                    سبد خرید
-                </h2>
-
+                <span>🛒</span>
+                <h2>سبد خرید</h2>
             </div>
-
-            <button type="button" id="closeCart" class="close-button">
-                ×
-            </button>
-
+            <button type="button" id="closeCart" class="close-button">×</button>
         </div>
-
-
         <div class="cart-items" id="cartItems">
-
             <div class="empty-cart">
-
-                <div>
-                    🛒
-                </div>
-
-                <h3>
-                    سبد خرید خالی است
-                </h3>
-
-                <p>
-                    هنوز محصولی به سبد خرید اضافه نکرده‌اید.
-                </p>
-
+                <div>🛒</div>
+                <h3>سبد خرید خالی است</h3>
+                <p>هنوز محصولی به سبد خرید اضافه نکرده‌اید.</p>
             </div>
-
         </div>
-
-
         <div class="cart-footer">
-
             <div class="cart-total-row">
-
-                <span>
-                    مبلغ کل
-                </span>
-
-                <strong id="cartTotal">
-                    ۰ تومان
-                </strong>
-
+                <span>مبلغ کل</span>
+                <strong id="cartTotal">۰ تومان</strong>
             </div>
-
-
-            <button type="button" class="primary full" id="checkout">
-                ثبت سفارش
-            </button>
-
+            <button type="button" class="primary full" id="checkout">ثبت سفارش</button>
         </div>
-
     </aside>
-
-
 
 
     <!-- =========================
          CHECKOUT MODAL
     ========================== -->
-
     <div class="modal" id="checkoutModal" aria-hidden="true">
-
         <div class="modal-box checkout-box">
-
-            <button type="button" class="modal-close" data-close-modal="checkoutModal">
-                ×
-            </button>
-
-
+            <button type="button" class="modal-close" data-close-modal="checkoutModal">×</button>
             <div class="modal-heading">
-
-                <span>
-                    🧾
-                </span>
-
+                <span>🧾</span>
                 <div>
-
-                    <h2>
-                        ثبت نهایی سفارش
-                    </h2>
-
-                    <p>
-                        اطلاعات دریافت سفارش را وارد کنید.
-                    </p>
-
+                    <h2>ثبت نهایی سفارش</h2>
+                    <p>اطلاعات دریافت سفارش را وارد کنید.</p>
                 </div>
-
             </div>
-
-
             <form id="checkoutForm" novalidate>
-
                 <div class="form-grid">
-
                     <div class="form-field">
-
-                        <label for="customerName">
-                            نام و نام خانوادگی
-                        </label>
-
-                        <input type="text" id="customerName" name="customer_name" placeholder="نام و نام خانوادگی"
-                            required>
-
+                        <label for="customerName">نام و نام خانوادگی</label>
+                        <input type="text" id="customerName" name="customer_name" placeholder="نام و نام خانوادگی" required>
                     </div>
-
-
                     <div class="form-field">
-
-                        <label for="phone">
-                            شماره موبایل
-                        </label>
-
-                        <input type="tel" id="phone" name="phone" placeholder="مثلاً 09121234567" inputmode="tel"
-                            required>
-
+                        <label for="phone">شماره موبایل</label>
+                        <input type="tel" id="phone" name="phone" placeholder="مثلاً 09121234567" inputmode="tel" required>
                     </div>
-
-
                     <div class="form-field full-field">
-
-                        <label for="address">
-                            آدرس کامل
-                        </label>
-
-                        <textarea id="address" name="address" rows="4" placeholder="استان، شهر، خیابان، پلاک و واحد"
-                            required></textarea>
-
+                        <label for="address">آدرس کامل</label>
+                        <textarea id="address" name="address" rows="4" placeholder="استان، شهر، خیابان، پلاک و واحد" required></textarea>
                     </div>
-
-
                     <div class="form-field full-field">
-
-                        <label for="note">
-                            توضیحات سفارش
-                        </label>
-
+                        <label for="note">توضیحات سفارش</label>
                         <textarea id="note" name="note" rows="3" placeholder="توضیحات اضافی در صورت نیاز..."></textarea>
-
                     </div>
-
                 </div>
-
-
                 <div class="checkout-summary" id="checkoutSummary"></div>
-
-
                 <div id="checkoutMessage" class="checkout-message"></div>
-
-
-                <button type="submit" class="primary full checkout-submit">
-                    ثبت نهایی سفارش
-                </button>
-
+                <button type="submit" class="primary full checkout-submit">ثبت نهایی سفارش</button>
             </form>
-
         </div>
-
     </div>
 
 
     <!-- =========================
          FOOTER
     ========================== -->
-
     <footer class="footer">
-
         <div class="container footer-grid">
-
             <div class="footer-brand">
-
-                <div class="footer-logo">
-                    سوزوکی پارت
-                </div>
-
-                <p>
-                    فروش تخصصی لوازم یدکی خودروهای سوزوکی.
-                </p>
-
+                <div class="footer-logo">سوزوکی پارت</div>
+                <p>فروش تخصصی لوازم یدکی خودروهای سوزوکی.</p>
             </div>
-
-
             <div>
-
-                <h3>
-                    دسترسی سریع
-                </h3>
-
-                <a href="index.html">
-                    فروشگاه
-                </a>
-
-                <a href="Products.html">
-                    محصولات فروشگاه
-                </a>
-
-                <a href="#partsCategories">
-                    دسته‌بندی قطعات
-                </a>
-
+                <h3>دسترسی سریع</h3>
+                <a href="index.html">فروشگاه</a>
+                <a href="Products.html">محصولات فروشگاه</a>
+                <a href="#partsCategories">دسته‌بندی قطعات</a>
             </div>
-
-
             <div>
-
-                <h3>
-                    خدمات
-                </h3>
-
-                <a href="tracking.html" id="footerTracking">
-                    پیگیری سفارش
-                </a>
-
-                <a href="#whyUs">
-                    درباره فروشگاه
-                </a>
-
-                <a href="about.html">
-                    درباره ما
-                </a>
-
-                <a href="warranty.html">
-                    ضمانت و مرجوعی
-                </a>
-
-                <a href="terms.html">
-                    قوانین و مقررات
-                </a>
-
-
-
+                <h3>خدمات</h3>
+                <a href="tracking.html" id="footerTracking">پیگیری سفارش</a>
+                <a href="#whyUs">درباره فروشگاه</a>
+                <a href="about.html">درباره ما</a>
+                <a href="warranty.html">ضمانت و مرجوعی</a>
+                <a href="terms.html">قوانین و مقررات</a>
             </div>
-
-
             <div>
-
-                <h3>
-                    سوزوکی پارت
-                </h3>
-
-                <p>
-                    🚚 ارسال به سراسر کشور
-                </p>
-
-                <p>
-                    <a href="tel:+989128937861" class="footer-phone">
-                        📞 09128937861
-                    </a>
-                </p>
-
-                <p>
-                    <a href="tel:02122831121" class="footer-phone">
-                        📞 02122831121
-                    </a>
-                </p>
-
-                <p>
-                    <a href="https://wa.me/989128937861" class="footer-phone" target="_blank" rel="noopener">
-                        💬 واتساپ
-                    </a>
-                </p>
-
-                <p>
-                    📦 پیگیری سفارش
-                </p>
-
+                <h3>سوزوکی پارت</h3>
+                <p>🚚 ارسال به سراسر کشور</p>
+                <p><a href="tel:+989128937861" class="footer-phone">📞 09128937861</a></p>
+                <p><a href="tel:02122831121" class="footer-phone">📞 02122831121</a></p>
+                <p><a href="https://wa.me/989128937861" class="footer-phone" target="_blank" rel="noopener">💬 واتساپ</a></p>
+                <p>📦 پیگیری سفارش</p>
             </div>
-
         </div>
-
-
         <div class="footer-bottom">
-
-            <div class="container">
-
-                © 2026 سوزوکی پارت — تمامی حقوق محفوظ است.
-
-            </div>
-
+            <div class="container">© 2026 سوزوکی پارت — تمامی حقوق محفوظ است.</div>
         </div>
-
     </footer>
 
 
     <!-- =========================
          JAVASCRIPT
     ========================== -->
-
     <script src="script.js"></script>
-
     <script src="chatbot.js" defer></script>
 
-<div class="store-contact-float" aria-label="راه‌های ارتباط با فروشگاه">
-  <a class="store-wa" href="https://wa.me/989128937861" target="_blank" rel="noopener noreferrer" aria-label="ارتباط در واتساپ" title="واتساپ">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.83 11.83 0 0 0 12.1 0C5.55 0 .22 5.32.22 11.88c0 2.09.55 4.13 1.59 5.93L.12 24l6.36-1.67a11.9 11.9 0 0 0 5.62 1.43h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.47-8.4ZM12.1 21.75h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.77.99 1.01-3.67-.23-.38a9.83 9.83 0 1 1 8.39 4.65Zm5.4-7.37c-.3-.15-1.77-.87-2.05-.97-.28-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
-  </a>
-  <a class="store-ig" href="https://www.instagram.com/suzuki.partss/" target="_blank" rel="noopener noreferrer" aria-label="صفحه اینستاگرام فروشگاه" title="اینستاگرام">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
-  </a>
-  <a class="store-phone" href="tel:+989128937861" aria-label="تماس تلفنی با مدیر فروشگاه" title="تماس تلفنی">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.56 3.57.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.19 2.45.56 3.57a1 1 0 0 1-.25 1.02l-2.19 2.2Z"/></svg>
-  </a>
-</div>
-</body>
+    <div class="store-contact-float" aria-label="راه‌های ارتباط با فروشگاه">
+      <a class="store-wa" href="https://wa.me/989128937861" target="_blank" rel="noopener noreferrer" aria-label="ارتباط در واتساپ" title="واتساپ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.83 11.83 0 0 0 12.1 0C5.55 0 .22 5.32.22 11.88c0 2.09.55 4.13 1.59 5.93L.12 24l6.36-1.67a11.9 11.9 0 0 0 5.62 1.43h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.47-8.4ZM12.1 21.75h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.77.99 1.01-3.67-.23-.38a9.83 9.83 0 1 1 8.39 4.65Zm5.4-7.37c-.3-.15-1.77-.87-2.05-.97-.28-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+      </a>
+      <a class="store-ig" href="https://www.instagram.com/suzuki.partss/" target="_blank" rel="noopener noreferrer" aria-label="صفحه اینستاگرام فروشگاه" title="اینستاگرام">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+      </a>
+      <a class="store-phone" href="tel:+989128937861" aria-label="تماس تلفنی با مدیر فروشگاه" title="تماس تلفنی">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.56 3.57.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.19 2.45.56 3.57a1 1 0 0 1-.25 1.02l-2.19 2.2Z"/></svg>
+      </a>
+    </div>
 
+    <script>
+    (function () {
+      function initSmartHeader() {
+        const nav = document.querySelector('.site-main-nav'),
+              header = document.querySelector('.header'),
+              topbar = document.querySelector('.top-bar');
+        if (!nav || !header) return;
+        let stack = document.querySelector('.site-top-stack');
+        if (!stack) {
+          stack = document.createElement('div');
+          stack.className = 'site-top-stack';
+          const first = topbar || header;
+          first.parentNode.insertBefore(stack, first);
+          if (topbar) stack.appendChild(topbar);
+          stack.appendChild(header);
+          stack.appendChild(nav);
+        }
+        let lastY = window.scrollY || 0, ticking = false;
+        const update = () => {
+          const y = window.scrollY || 0, delta = y - lastY;
+          if (y < 35 || delta < -7) stack.classList.remove('header-hidden-on-scroll');
+          else if (delta > 7) stack.classList.add('header-hidden-on-scroll');
+          lastY = y;
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(update);
+          }
+        }, { passive: true });
+        document.addEventListener('click', event => {
+          if (!event.target.closest('.mobile-nav-menu')) {
+            document.querySelectorAll('.mobile-nav-menu[open]').forEach(menu => menu.open = false);
+          }
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSmartHeader);
+      else initSmartHeader();
+    })();
+    </script>
+</body>
 </html>

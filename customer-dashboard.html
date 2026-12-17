@@ -4,56 +4,136 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>داشبورد مشتری | ویتارا پارت</title><link rel="stylesheet" href="style.css">
 <style>
-/* داشبورد مشتری هماهنگ با قالب اصلی فروشگاه */
+/* ===== طراحی جدید داشبورد سوزوکی پارت ===== */
 .site-main-nav{top:0!important;position:sticky!important}
-.dashboard-wrap{max-width:1200px;margin:30px auto 60px;padding:0 18px;color:var(--text,#1f2937)}
-.dash-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:24px;padding:22px 24px;background:#fff;border:1px solid var(--border,#e5e7eb);border-radius:18px;box-shadow:var(--shadow,0 10px 35px rgba(15,23,42,.06))}
-.dash-head h1{margin:0 0 6px;font-size:25px;color:var(--dark,#0f172a);font-weight:900}
-.dash-muted{color:var(--muted,#6b7280);font-size:13px}
-.dash-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
-.dash-side,.dash-panel,.dash-stat{background:#fff;border:1px solid var(--border,#e5e7eb);border-radius:16px;padding:20px;box-shadow:0 5px 20px rgba(15,23,42,.045)}
-.dash-side{position:sticky;top:76px}
-.dash-side a,.dash-side button{display:block;width:100%;text-align:right;padding:12px 14px;border:0;border-radius:10px;background:transparent;color:var(--text,#1f2937);text-decoration:none;font:inherit;font-size:14px;cursor:pointer;transition:.2s}
-.dash-side a.active,.dash-side a:hover,.dash-side button:hover{background:#fff1f1;color:var(--primary,#d71920)}
-.dash-main{display:grid;gap:18px;min-width:0}
-.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.dash-stat{min-height:118px;display:flex;flex-direction:column;justify-content:space-between}
-.dash-stat strong{display:block;font-size:28px;margin-top:10px;color:var(--primary,#d71920);font-weight:900}
-.dash-panel h2{font-size:18px;margin:0 0 16px;color:var(--dark,#0f172a);font-weight:900}
-.dash-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.dash-field{display:grid;gap:7px}
-.dash-field.full{grid-column:1/-1}
-.dash-field label{font-size:13px;color:#4b5563}
-.dash-field input,.dash-field textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #dfe3e8;background:#fff;color:var(--text,#1f2937);font:inherit;outline:none}
-.dash-field input:focus,.dash-field textarea:focus{border-color:var(--primary,#d71920);box-shadow:0 0 0 3px rgba(215,25,32,.08)}
-.dash-field textarea{min-height:85px;resize:vertical}
-.dash-btn{border:0;border-radius:10px;background:var(--primary,#d71920);color:#fff;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;transition:.2s}
-.dash-btn:hover{background:var(--primary-dark,#a80f15);transform:translateY(-1px)}
-.dash-btn.secondary{background:#263950}
-.dash-message{margin-top:12px;font-size:13px;color:var(--success,#15803d)}
-.order-list{display:grid;gap:12px}
-.order-card{border:1px solid var(--border,#e5e7eb);border-radius:12px;padding:15px;background:#fff}
-.order-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--dark,#0f172a)}
-.order-meta{font-size:13px;color:var(--muted,#6b7280);line-height:2}
-.order-items{font-size:13px;color:var(--text,#1f2937);line-height:2}
-.status-pill{display:inline-block;padding:5px 10px;border-radius:30px;background:#fff1f1;color:var(--primary,#d71920);font-size:12px}
-.empty-orders{padding:22px;text-align:center;color:var(--muted,#6b7280);border:1px dashed #d1d5db;border-radius:12px;background:#fafafa}
-.dash-hidden{display:none!important}
-/* در داشبورد نوار جست‌وجوی هدر نمایش داده نمی‌شود */
-.header-search,.header-search-wrap,.search-box,.header-search-container{display:none!important}
-@media(max-width:760px){
- .dashboard-wrap{margin:18px auto 45px;padding:0 12px}
- .dash-head{padding:17px}
- .dash-head h1{font-size:21px}
- .dash-layout{grid-template-columns:1fr}
- .dash-side{position:static;display:flex;overflow:auto;gap:5px;padding:8px}
- .dash-side a,.dash-side button{white-space:nowrap;width:auto}
- .dash-stats{grid-template-columns:1fr 1fr}
- .dash-stat:last-child{grid-column:1/-1}
- .dash-form{grid-template-columns:1fr}
- .dash-field.full{grid-column:auto}
+
+body:has(.dashboard-wrap){
+    background:linear-gradient(135deg,#eef2f8,#f8f9fc 55%,#fceeee);
 }
-@media(max-width:420px){.dash-stats{grid-template-columns:1fr}.dash-stat:last-child{grid-column:auto}}
+.dashboard-wrap{
+    max-width:1200px;margin:30px auto 60px;padding:22px 18px;
+    color:#1f2937;border-radius:24px;
+}
+.dash-head{
+    display:flex;justify-content:space-between;align-items:center;gap:15px;
+    flex-wrap:wrap;margin-bottom:24px;padding:28px;
+    background:linear-gradient(120deg,#101c30,#263f60);
+    border:1px solid #344b68;border-radius:20px;
+    box-shadow:0 12px 30px rgba(15,30,50,.18);
+    position:relative;overflow:hidden;
+}
+.dash-head:before{
+    content:"";position:absolute;width:180px;height:180px;
+    background:rgba(215,25,32,.16);border-radius:50%;
+    left:-50px;top:-80px;
+}
+.dash-head h1{margin:0 0 8px;font-size:25px;color:#fff;font-weight:900}
+.dash-muted{color:#8995a7;font-size:13px}
+.dash-head .dash-muted{color:#d0d9e5}
+
+.dash-btn{
+    border:0;border-radius:11px;
+    background:linear-gradient(135deg,#e51e2a,#b90e19);
+    color:#fff;padding:13px 20px;font:inherit;font-weight:800;
+    cursor:pointer;transition:.25s;
+    box-shadow:0 5px 14px rgba(215,25,32,.2);
+}
+.dash-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(215,25,32,.3)}
+.dash-btn.secondary{background:#e51e2a;color:#fff}
+
+.dash-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.dash-main{display:grid;gap:18px;min-width:0}
+
+.dash-side{
+    position:sticky;top:76px;
+    background:linear-gradient(160deg,#14243a,#263e5b);
+    border:1px solid #344b68;border-radius:18px;padding:15px;
+    box-shadow:0 10px 25px rgba(15,30,50,.15);
+}
+.dash-side a,.dash-side button{
+    display:block;width:100%;text-align:right;padding:14px;margin:4px 0;
+    border:0;border-radius:11px;background:transparent;color:#e1e8f0;
+    text-decoration:none;font:inherit;font-size:14px;cursor:pointer;transition:.25s;
+}
+.dash-side a.active,.dash-side a:hover,.dash-side button:hover{
+    background:linear-gradient(100deg,#e51e2a,#bd101c);color:#fff;
+    box-shadow:0 5px 14px rgba(215,25,32,.2);transform:translateX(-3px);
+}
+
+.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dash-stat{
+    min-height:125px;display:flex;flex-direction:column;justify-content:space-between;
+    border:0;border-radius:17px;padding:22px;color:#fff;
+    box-shadow:0 8px 20px rgba(20,35,55,.13);transition:.25s;
+}
+.dash-stat:hover{transform:translateY(-5px)}
+.dash-stat:nth-child(1){background:linear-gradient(135deg,#1d3554,#31577e)}
+.dash-stat:nth-child(2){background:linear-gradient(135deg,#bd1825,#ed4149)}
+.dash-stat:nth-child(3){background:linear-gradient(135deg,#176b65,#259d8b)}
+.dash-stat .dash-muted{color:#fff;opacity:.9}
+.dash-stat strong{display:block;font-size:32px;margin-top:10px;color:#fff;font-weight:900}
+
+.dash-panel{
+    background:#fff;border:1px solid #e3e8ef;border-radius:18px;
+    padding:23px;box-shadow:0 7px 22px rgba(20,35,55,.06);
+}
+.dash-panel h2{
+    font-size:18px;margin:0 0 18px;padding-right:12px;
+    border-right:4px solid #d71920;color:#172b45;font-weight:900;
+}
+
+.dash-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dash-field{display:grid;gap:8px}
+.dash-field.full{grid-column:1/-1}
+.dash-field label{font-size:13px;color:#34445a;font-weight:700}
+.dash-field input,.dash-field textarea{
+    width:100%;padding:13px;border-radius:11px;border:1px solid #dce3ec;
+    background:#f8fafd;color:#1f2937;font:inherit;outline:none;transition:.2s;
+}
+.dash-field input:focus,.dash-field textarea:focus{
+    border-color:#d71920;background:#fff;box-shadow:0 0 0 4px rgba(215,25,32,.09);
+}
+.dash-field textarea{min-height:95px;resize:vertical}
+
+.order-list{display:grid;gap:13px}
+.order-card{
+    border:1px solid #e2e8f0;border-right:4px solid #d71920;
+    border-radius:13px;padding:17px;background:linear-gradient(120deg,#fff,#f8fafd);
+    transition:.2s;
+}
+.order-card:hover{box-shadow:0 7px 18px rgba(20,35,55,.08);transform:translateY(-2px)}
+.order-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#172b45;font-weight:800}
+.order-meta{font-size:13px;color:#778397;line-height:2}
+.order-items{font-size:13px;color:#34445a;line-height:2}
+.status-pill{
+    display:inline-block;padding:6px 12px;border-radius:30px;
+    background:#fff0f0;color:#d71920;font-size:12px;font-weight:800;
+}
+.empty-orders{
+    padding:25px;text-align:center;color:#66758a;
+    border:1px dashed #e2a5a8;border-radius:13px;background:#fff8f8;
+}
+.dash-message{margin-top:12px;font-size:13px;color:#15803d}
+.dash-hidden{display:none!important}
+
+.header-search,.header-search-wrap,.search-box,.header-search-container{display:none!important}
+
+@media(max-width:760px){
+    .dashboard-wrap{margin:18px auto 45px;padding:12px}
+    .dash-head{padding:20px}
+    .dash-head h1{font-size:21px}
+    .dash-layout{grid-template-columns:1fr}
+    .dash-side{position:static;display:flex;overflow-x:auto;gap:5px;padding:8px}
+    .dash-side a,.dash-side button{white-space:nowrap;width:auto;flex-shrink:0}
+    .dash-stats{grid-template-columns:1fr 1fr}
+    .dash-stat:last-child{grid-column:1/-1}
+    .dash-form{grid-template-columns:1fr}
+    .dash-field.full{grid-column:auto}
+}
+@media(max-width:420px){
+    .dash-stats{grid-template-columns:1fr}
+    .dash-stat:last-child{grid-column:auto}
+}
 </style></head>
 <body>
 <nav class="main-nav site-main-nav" aria-label="ناوبری اصلی"><div class="container nav-inner"><div class="site-nav-links">
@@ -78,4 +158,56 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.56 3.57.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.19 2.45.56 3.57a1 1 0 0 1-.25 1.02l-2.19 2.2Z"/></svg>
   </a>
 </div>
+<script>
+(function () {
+  function initSmartHeader() {
+    const nav = document.querySelector('.site-main-nav');
+    const header = document.querySelector('.header');
+    const topbar = document.querySelector('.top-bar');
+    if (!nav || !header) return;
+
+    let stack = document.querySelector('.site-top-stack');
+    if (!stack) {
+      stack = document.createElement('div');
+      stack.className = 'site-top-stack';
+      const first = topbar || header;
+      first.parentNode.insertBefore(stack, first);
+      if (topbar) stack.appendChild(topbar);
+      stack.appendChild(header);
+      stack.appendChild(nav);
+    }
+
+    let lastY = window.scrollY || 0;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY || 0;
+      const delta = y - lastY;
+      if (y < 35) {
+        stack.classList.remove('header-hidden-on-scroll');
+      } else if (delta > 7) {
+        stack.classList.add('header-hidden-on-scroll');
+      } else if (delta < -7) {
+        stack.classList.remove('header-hidden-on-scroll');
+      }
+      lastY = y;
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+
+    // Close an opened menu when the user taps elsewhere; native summary opens it.
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.mobile-nav-menu')) {
+        document.querySelectorAll('.mobile-nav-menu[open]').forEach(menu => menu.open = false);
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSmartHeader);
+  else initSmartHeader();
+})();
+</script>
 </body></html>
